@@ -13,7 +13,13 @@ from commands.done import mark_done
 def load_config():
     """Load configuration from file."""
     config_path = Path.home() / ".config" / "task-cli" / "config.yaml"
-    # NOTE: This will crash if config doesn't exist - known bug for bounty testing
+    config_path.parent.mkdir(parents=True, exist_ok=True)
+    if not config_path.exists():
+        default_config = """# Task CLI Configuration
+# Add your custom settings here
+"""
+        config_path.write_text(default_config)
+        print(f"Created default config at {config_path}")
     with open(config_path) as f:
         return f.read()
 
